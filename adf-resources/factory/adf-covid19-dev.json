@@ -1,0 +1,16 @@
+{
+	"name": "adf-covid19-dev",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "centralindia",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "c759dc0f-384c-4af4-b082-583193b020a8",
+		"tenantId": "a7fd324c-b103-4a0c-9e88-0a44f8e4b800"
+	}
+}
