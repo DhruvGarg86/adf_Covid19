@@ -19,6 +19,10 @@
 			"type": "string",
 			"defaultValue": "https://raw.githubusercontent.com"
 		},
+		"managerTrigger_properties_typeProperties_scope": {
+			"type": "string",
+			"defaultValue": "/subscriptions/8ecd3b03-31d2-41ad-a167-99461fae1a83/resourceGroups/adf_learn/providers/Microsoft.Storage/storageAccounts/adfcovid19"
+		},
 		"containerUri": {
 			"type": "string",
 			"metadata": "URI to storage account containing linked ARM templates"
@@ -54,6 +58,9 @@
 					},
 					"linked_GIT_properties_typeProperties_url": {
 						"value": "[parameters('linked_GIT_properties_typeProperties_url')]"
+					},
+					"managerTrigger_properties_typeProperties_scope": {
+						"value": "[parameters('managerTrigger_properties_typeProperties_scope')]"
 					}
 				}
 			},
