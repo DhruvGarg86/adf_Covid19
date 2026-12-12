@@ -5,6 +5,9 @@
 			"referenceName": "linked_GIT",
 			"type": "LinkedServiceReference"
 		},
+		"folder": {
+			"name": "basic_adf_demo_datasets"
+		},
 		"annotations": [],
 		"type": "DelimitedText",
 		"typeProperties": {
