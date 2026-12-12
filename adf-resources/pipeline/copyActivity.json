@@ -93,6 +93,9 @@
 				}
 			}
 		],
+		"folder": {
+			"name": "basic_adf_demo"
+		},
 		"annotations": []
 	}
 }
