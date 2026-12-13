@@ -1,6 +1,9 @@
 {
 	"name": "Transform CSV",
 	"properties": {
+		"folder": {
+			"name": "basic_adf_demo"
+		},
 		"type": "MappingDataFlow",
 		"typeProperties": {
 			"sources": [
