@@ -56,6 +56,10 @@
 							"realtiveURL": {
 								"value": "@pipeline().parameters.sourceRelativeURL",
 								"type": "Expression"
+							},
+							"baseURL": {
+								"value": "@pipeline().parameters.sourceBaseURL",
+								"type": "Expression"
 							}
 						}
 					}
@@ -74,7 +78,7 @@
 				]
 			},
 			{
-				"name": "Lookup1",
+				"name": "Lookup ECDC File List",
 				"type": "Lookup",
 				"dependsOn": [],
 				"policy": {
@@ -109,7 +113,7 @@
 				"type": "ForEach",
 				"dependsOn": [
 					{
-						"activity": "Lookup1",
+						"activity": "Lookup ECDC File List",
 						"dependencyConditions": [
 							"Succeeded"
 						]
@@ -222,7 +226,8 @@
 										"realtiveURL": {
 											"value": "@variables('sourceRelativeURL')",
 											"type": "Expression"
-										}
+										},
+										"baseURL": "@pipeline().parameters.sourceBaseURL"
 									}
 								}
 							],
@@ -243,6 +248,11 @@
 				}
 			}
 		],
+		"parameters": {
+			"sourceBaseURL": {
+				"type": "string"
+			}
+		},
 		"variables": {
 			"sourceRelativeURL": {
 				"type": "String"
