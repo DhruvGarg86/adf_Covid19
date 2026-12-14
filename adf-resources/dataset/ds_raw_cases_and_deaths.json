@@ -1,9 +1,12 @@
 {
-	"name": "df_raw_cases_and_deaths",
+	"name": "ds_raw_cases_and_deaths",
 	"properties": {
 		"linkedServiceName": {
 			"referenceName": "ls_adls_covid",
 			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "covid19_project_datasets"
 		},
 		"annotations": [],
 		"type": "DelimitedText",
