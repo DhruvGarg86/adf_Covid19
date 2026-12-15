@@ -122,7 +122,7 @@
 				"userProperties": [],
 				"typeProperties": {
 					"items": {
-						"value": "@activity('Lookup1').output.value",
+						"value": "@activity('Lookup ECDC File List').output.value",
 						"type": "Expression"
 					},
 					"isSequential": true,

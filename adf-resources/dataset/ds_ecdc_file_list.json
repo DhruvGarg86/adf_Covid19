@@ -13,7 +13,7 @@
 		"typeProperties": {
 			"location": {
 				"type": "AzureBlobFSLocation",
-				"fileName": "11. github_ecdc_file_list.json",
+				"fileName": "1. ecdc_file_list.json",
 				"fileSystem": "configs"
 			}
 		},

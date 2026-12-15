@@ -2,8 +2,11 @@
 	"name": "df_raw_hospital_admission",
 	"properties": {
 		"linkedServiceName": {
-			"referenceName": "AzureDataLakeStorage1",
+			"referenceName": "ls_adls_covid",
 			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "covid19_project_datasets"
 		},
 		"annotations": [],
 		"type": "DelimitedText",
@@ -11,7 +14,7 @@
 			"location": {
 				"type": "AzureBlobFSLocation",
 				"fileName": "hospital_admissions.csv",
-				"folderPath": "ecdc",
+				"folderPath": "ecdc/hospital_admissions",
 				"fileSystem": "raw"
 			},
 			"columnDelimiter": ",",
