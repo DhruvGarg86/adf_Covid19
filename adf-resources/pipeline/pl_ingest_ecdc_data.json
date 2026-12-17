@@ -250,7 +250,8 @@
 		],
 		"parameters": {
 			"sourceBaseURL": {
-				"type": "string"
+				"type": "string",
+				"defaultValue": "https://raw.githubusercontent.com"
 			}
 		},
 		"variables": {
