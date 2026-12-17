@@ -8,13 +8,37 @@
 		"AzureDataLakeStorage1_accountKey": {
 			"value": ""
 		},
+		"ls_adls_covid_accountKey": {
+			"value": ""
+		},
+		"ls_sqsl_covid_db_password": {
+			"value": ""
+		},
 		"AzureDataLakeStorage1_properties_typeProperties_url": {
 			"value": "https://adfcovid19.dfs.core.windows.net/"
 		},
 		"linked_GIT_properties_typeProperties_url": {
 			"value": "https://raw.githubusercontent.com"
 		},
+		"ls_adls_covid_properties_typeProperties_url": {
+			"value": "https://adfcovid19.dfs.core.windows.net/"
+		},
+		"ls_http_opendata_ecdc_europa_eu_properties_typeProperties_url": {
+			"value": "@{linkedService().sourceBaseURL}"
+		},
+		"ls_sqsl_covid_db_properties_typeProperties_server": {
+			"value": "covid-adf-srv.database.windows.net"
+		},
+		"ls_sqsl_covid_db_properties_typeProperties_database": {
+			"value": "covid_db"
+		},
+		"ls_sqsl_covid_db_properties_typeProperties_userName": {
+			"value": "adm"
+		},
 		"managerTrigger_properties_typeProperties_scope": {
+			"value": "/subscriptions/8ecd3b03-31d2-41ad-a167-99461fae1a83/resourceGroups/adf_learn/providers/Microsoft.Storage/storageAccounts/adfcovid19"
+		},
+		"tr_ingest_population_data_properties_typeProperties_scope": {
 			"value": "/subscriptions/8ecd3b03-31d2-41ad-a167-99461fae1a83/resourceGroups/adf_learn/providers/Microsoft.Storage/storageAccounts/adfcovid19"
 		}
 	}

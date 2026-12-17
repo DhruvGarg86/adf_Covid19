@@ -11,6 +11,14 @@
 			"type": "secureString",
 			"metadata": "Secure string for 'accountKey' of 'AzureDataLakeStorage1'"
 		},
+		"ls_adls_covid_accountKey": {
+			"type": "secureString",
+			"metadata": "Secure string for 'accountKey' of 'ls_adls_covid'"
+		},
+		"ls_sqsl_covid_db_password": {
+			"type": "secureString",
+			"metadata": "Secure string for 'password' of 'ls_sqsl_covid_db'"
+		},
 		"AzureDataLakeStorage1_properties_typeProperties_url": {
 			"type": "string",
 			"defaultValue": "https://adfcovid19.dfs.core.windows.net/"
@@ -19,7 +27,31 @@
 			"type": "string",
 			"defaultValue": "https://raw.githubusercontent.com"
 		},
+		"ls_adls_covid_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://adfcovid19.dfs.core.windows.net/"
+		},
+		"ls_http_opendata_ecdc_europa_eu_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "@{linkedService().sourceBaseURL}"
+		},
+		"ls_sqsl_covid_db_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "covid-adf-srv.database.windows.net"
+		},
+		"ls_sqsl_covid_db_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "covid_db"
+		},
+		"ls_sqsl_covid_db_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "adm"
+		},
 		"managerTrigger_properties_typeProperties_scope": {
+			"type": "string",
+			"defaultValue": "/subscriptions/8ecd3b03-31d2-41ad-a167-99461fae1a83/resourceGroups/adf_learn/providers/Microsoft.Storage/storageAccounts/adfcovid19"
+		},
+		"tr_ingest_population_data_properties_typeProperties_scope": {
 			"type": "string",
 			"defaultValue": "/subscriptions/8ecd3b03-31d2-41ad-a167-99461fae1a83/resourceGroups/adf_learn/providers/Microsoft.Storage/storageAccounts/adfcovid19"
 		},
@@ -53,18 +85,82 @@
 					"AzureDataLakeStorage1_accountKey": {
 						"value": "[parameters('AzureDataLakeStorage1_accountKey')]"
 					},
+					"ls_adls_covid_accountKey": {
+						"value": "[parameters('ls_adls_covid_accountKey')]"
+					},
+					"ls_sqsl_covid_db_password": {
+						"value": "[parameters('ls_sqsl_covid_db_password')]"
+					},
 					"AzureDataLakeStorage1_properties_typeProperties_url": {
 						"value": "[parameters('AzureDataLakeStorage1_properties_typeProperties_url')]"
 					},
 					"linked_GIT_properties_typeProperties_url": {
 						"value": "[parameters('linked_GIT_properties_typeProperties_url')]"
 					},
-					"managerTrigger_properties_typeProperties_scope": {
-						"value": "[parameters('managerTrigger_properties_typeProperties_scope')]"
+					"ls_adls_covid_properties_typeProperties_url": {
+						"value": "[parameters('ls_adls_covid_properties_typeProperties_url')]"
+					},
+					"ls_http_opendata_ecdc_europa_eu_properties_typeProperties_url": {
+						"value": "[parameters('ls_http_opendata_ecdc_europa_eu_properties_typeProperties_url')]"
+					},
+					"ls_sqsl_covid_db_properties_typeProperties_server": {
+						"value": "[parameters('ls_sqsl_covid_db_properties_typeProperties_server')]"
+					},
+					"ls_sqsl_covid_db_properties_typeProperties_database": {
+						"value": "[parameters('ls_sqsl_covid_db_properties_typeProperties_database')]"
+					},
+					"ls_sqsl_covid_db_properties_typeProperties_userName": {
+						"value": "[parameters('ls_sqsl_covid_db_properties_typeProperties_userName')]"
 					}
 				}
 			},
 			"dependsOn": []
+		},
+		{
+			"name": "adf-covid19-dev_ArmTemplate_1",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_1.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					}
+				}
+			},
+			"dependsOn": [
+				"[resourceId('Microsoft.Resources/deployments', 'adf-covid19-dev_ArmTemplate_0')]"
+			]
+		},
+		{
+			"name": "adf-covid19-dev_ArmTemplate_2",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_2.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					},
+					"managerTrigger_properties_typeProperties_scope": {
+						"value": "[parameters('managerTrigger_properties_typeProperties_scope')]"
+					},
+					"tr_ingest_population_data_properties_typeProperties_scope": {
+						"value": "[parameters('tr_ingest_population_data_properties_typeProperties_scope')]"
+					}
+				}
+			},
+			"dependsOn": [
+				"[resourceId('Microsoft.Resources/deployments', 'adf-covid19-dev_ArmTemplate_1')]"
+			]
 		}
 	]
 }
