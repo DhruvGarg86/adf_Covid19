@@ -6,7 +6,7 @@
 			"type": "LinkedServiceReference"
 		},
 		"folder": {
-			"name": "covid19_project_datasets"
+			"name": "covid19_project_datasets/lookup"
 		},
 		"annotations": [],
 		"type": "Json",

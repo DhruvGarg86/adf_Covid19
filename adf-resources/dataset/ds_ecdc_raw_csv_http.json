@@ -20,7 +20,7 @@
 			}
 		},
 		"folder": {
-			"name": "covid19_project_datasets"
+			"name": "covid19_project_datasets/raw"
 		},
 		"annotations": [],
 		"type": "DelimitedText",
